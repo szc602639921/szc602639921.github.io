@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Henry Shen · Robotics</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Henry (Zhengcheng) Shen, Dr.-Ing. Robotics and computer vision researcher: vision-language-action policies, manipulation, navigation, and the same methods applied to fusion energy, manufacturing and telecom.">
+<meta property="og:title" content="Henry Shen · Robotics">
+<meta property="og:description" content="Robotics and computer vision researcher. VLA policies, manipulation and navigation, applied across fusion energy, manufacturing and telecom.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://szc602639921.github.io/">
+<meta property="og:image" content="https://szc602639921.github.io/assets/img/hero_dualarm.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://szc602639921.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: a robot datasheet. One measured 1180px column; every section opens with a mono reference label over a hairline rule, and robot footage sits in full-width plates like figures in a lab report. */
+:root{
+  --paper:#EDF1F2; --sheet:#F8FAFA; --plate:#DCE3E6;
+  --ink:#0D1A22; --ink-2:#364751; --muted:#5A6A74;
+  --rule:#C5CFD3; --rule-soft:#DAE2E5;
+  --accent:#E8620F; --accent-ink:#A9470A; --accent-wash:rgba(232,98,15,.09);
+  --ax-x:#D7392B; --ax-y:#2D9A4E; --ax-z:#2E68D6;
+  --band:#0D1A22; --band-fg:#EDF1F2; --band-mute:#93A3AC; --band-rule:#2A3A43;
+  --f-display:"Archivo","Arial Black",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Helvetica Neue",Arial,system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --w:1180px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0B1317; --sheet:#111C21; --plate:#0E181D;
+    --ink:#E3EAED; --ink-2:#B3C1C8; --muted:#82949D;
+    --rule:#26363E; --rule-soft:#1B2930;
+    --accent:#FF7B24; --accent-ink:#FF9A52; --accent-wash:rgba(255,123,36,.12);
+    --ax-x:#FF5A4A; --ax-y:#4CC46F; --ax-z:#5B8EFF;
+    --band:#060C0F; --band-fg:#E3EAED; --band-mute:#82949D; --band-rule:#1F2D35;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0B1317; --sheet:#111C21; --plate:#0E181D;
+  --ink:#E3EAED; --ink-2:#B3C1C8; --muted:#82949D;
+  --rule:#26363E; --rule-soft:#1B2930;
+  --accent:#FF7B24; --accent-ink:#FF9A52; --accent-wash:rgba(255,123,36,.12);
+  --ax-x:#FF5A4A; --ax-y:#4CC46F; --ax-z:#5B8EFF;
+  --band:#060C0F; --band-fg:#E3EAED; --band-mute:#82949D; --band-rule:#1F2D35;
+  color-scheme:dark;
+}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--f-body);font-feature-settings:"kern","liga";overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--paper)}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+.wrap{max-width:var(--w);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono)}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--rule-soft)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:56px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.mark b{font:800 17px/1 var(--f-display);font-stretch:125%;letter-spacing:.02em}
+.mark small{font:500 11px/1 var(--f-mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.triad{width:24px;height:24px;flex:none;overflow:visible}
+.triad line{stroke-width:2.2;stroke-linecap:round}
+.triad .x{stroke:var(--ax-x)} .triad .y{stroke:var(--ax-y)} .triad .z{stroke:var(--ax-z)}
+.triad circle{fill:var(--ink)}
+.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none;min-width:0}
+.nav::-webkit-scrollbar{display:none}
+.nav a{font:500 12px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--muted);padding:9px 10px;border-radius:3px;white-space:nowrap}
+.nav a:hover{color:var(--ink);background:var(--rule-soft)}
+.nav a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}
+.theme{flex:none;width:34px;height:34px;border:1px solid var(--rule);border-radius:50%;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.theme:hover{border-color:var(--ink)}
+.theme svg{width:16px;height:16px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;border-bottom:1px solid var(--rule)}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--rule) 1px,transparent 1.3px);background-size:24px 24px;-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 85%);mask-image:linear-gradient(180deg,#000 0%,transparent 85%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:56px;padding-block:64px 56px;align-items:start}
+.id{display:flex;align-items:center;gap:16px;margin-bottom:28px}
+.id img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid var(--sheet);box-shadow:0 0 0 1px var(--rule)}
+.eyebrow{font:500 12px/1.5 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.eyebrow strong{color:var(--ink);font-weight:500}
+.name{font:800 clamp(56px,9.2vw,118px)/.86 var(--f-display);font-stretch:125%;text-transform:uppercase;letter-spacing:-.015em}
+.name span{display:block}
+.name .s2{color:var(--accent)}
+.aka{margin-top:14px;font:500 13px/1.4 var(--f-mono);color:var(--muted);letter-spacing:.04em}
+.lead{margin-top:28px;font-size:clamp(19px,1.9vw,22px);line-height:1.5;max-width:34em;color:var(--ink)}
+.lead em{font-style:normal;box-shadow:inset 0 -.38em 0 var(--accent-wash)}
+.spec{margin:28px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);border-top:1px solid var(--rule)}
+.spec dt,.spec dd{margin:0;padding:9px 0;border-bottom:1px solid var(--rule-soft)}
+.spec dt{font:500 11.5px/1.9 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-right:22px}
+.spec dd{font-size:15px;line-height:1.55;color:var(--ink-2)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:500 14px/1 var(--f-body);text-decoration:none;padding:12px 16px;border-radius:3px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.primary:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn .k{font:500 11px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.email{font-family:var(--f-mono);font-size:13.5px;user-select:all}
+.hero-fig{margin:0;position:relative}
+.plate{margin:0;background:var(--plate);border:1px solid var(--rule);border-radius:4px;overflow:hidden;position:relative}
+.plate video,.plate img{width:100%;height:auto;background:var(--plate)}
+.plate .tag-rec{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:8px;font:500 11px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:7px 9px;border-radius:2px}
+.plate .tag-rec i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:block}
+.cap{margin-top:10px;font:400 12.5px/1.55 var(--f-mono);color:var(--muted)}
+.cap b{color:var(--ink-2);font-weight:500}
+.hero-side{display:grid;gap:18px}
+.hero-side .spec{margin-top:4px}
+.coord{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--rule);border-radius:4px;background:var(--sheet)}
+.coord div{padding:12px 14px;border-left:1px solid var(--rule-soft)}
+.coord div:first-child{border-left:0}
+.coord .ax{font:600 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:7px}
+.coord .ax::before{content:"";width:14px;height:2px;background:currentColor;display:block}
+.coord .ax.x{color:var(--ax-x)} .coord .ax.y{color:var(--ax-y)} .coord .ax.z{color:var(--ax-z)}
+.coord p{margin-top:7px;font-size:13.5px;line-height:1.45;color:var(--ink-2)}
+
+/* ---------- proof strip ---------- */
+.proof{border-bottom:1px solid var(--rule);background:var(--sheet)}
+.proof .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.proof .p{padding:26px 22px 24px;border-left:1px solid var(--rule-soft);min-width:0}
+.proof .p:first-child{border-left:0;padding-left:0}
+.proof .v{font:750 clamp(28px,3.3vw,40px)/1 var(--f-display);font-stretch:112%;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.proof .v small{font-size:.5em;font-weight:600;color:var(--muted);margin-left:2px}
+.proof .l{margin-top:10px;font-size:14px;line-height:1.45;color:var(--ink-2)}
+.proof .d{margin-top:8px;font:500 11px/1.3 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink)}
+
+/* ---------- sections ---------- */
+section.sec{padding-block:88px 24px}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;padding-bottom:28px;margin-bottom:36px;border-bottom:1px solid var(--rule)}
+.ref{display:flex;align-items:center;gap:10px;font:500 12px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.ref::before{content:"";width:9px;height:9px;background:var(--accent);display:block}
+.h2{font:750 clamp(30px,4.2vw,50px)/1.02 var(--f-display);font-stretch:112%;letter-spacing:-.015em}
+.sec-intro{font-size:16.5px;line-height:1.6;color:var(--ink-2);max-width:36em}
+
+/* ---------- matrix ---------- */
+.mx-scroll{overflow-x:auto}
+table.mx{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;min-width:940px}
+.mx th,.mx td{vertical-align:top;text-align:left;border-bottom:1px solid var(--rule-soft);padding:14px 12px;transition:background-color .15s}
+.mx thead th{border-bottom:1px solid var(--ink);padding-top:0}
+.mx thead th:first-child{width:216px;padding-left:0}
+.mx .dom{font:650 15px/1.2 var(--f-display);font-stretch:108%;display:block}
+.mx .dom-n{display:block;margin-top:5px;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.mx .dom-c{display:block;margin-top:8px;font:500 11px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink)}
+.mx tbody th{padding-left:0;font-weight:400}
+.mx .meth{font:600 15px/1.3 var(--f-body);display:block}
+.mx .meth-n{display:block;margin-top:4px;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.pips{display:flex;gap:3px;margin-top:10px;align-items:center}
+.pips i{width:9px;height:9px;border:1px solid var(--rule);display:block}
+.pips i.f{background:var(--accent);border-color:var(--accent)}
+.pips span{margin-left:6px;font:500 11px/1 var(--f-mono);color:var(--muted)}
+.mx td.empty{color:var(--rule);font:400 18px/1 var(--f-mono);text-align:center;vertical-align:middle}
+.mx td.hit{background:var(--sheet)}
+.mx td .e{display:block;font-size:13px;line-height:1.42;color:var(--ink-2);text-decoration:none}
+.mx td .e + .e{margin-top:9px;padding-top:9px;border-top:1px dashed var(--rule)}
+.mx td .e b{display:block;margin-top:4px;font:500 10.5px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink)}
+.mx td a.e:hover{color:var(--ink)}
+.mx td a.e:hover b{text-decoration:underline}
+.mx tbody tr:hover th,.mx tbody tr:hover td{background:var(--accent-wash)}
+.mx[data-col="0"] [data-c="0"],.mx[data-col="1"] [data-c="1"],.mx[data-col="2"] [data-c="2"],.mx[data-col="3"] [data-c="3"],.mx[data-col="4"] [data-c="4"]{background:var(--accent-wash)}
+.mx tbody tr:hover td.hit:hover{background:var(--sheet);box-shadow:inset 0 0 0 1px var(--accent)}
+.mx-foot{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:18px;font:500 12px/1.5 var(--f-mono);color:var(--muted)}
+.mx-foot b{color:var(--ink);font-weight:500}
+.mx-list{display:none}
+
+/* ---------- work ---------- */
+.index{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--rule);margin-bottom:64px}
+.index a{display:block;padding:14px 16px 16px 0;border-bottom:1px solid var(--rule-soft);text-decoration:none;min-width:0}
+.index a:hover .t{color:var(--accent-ink)}
+.index .d{font:500 10.5px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.index .t{display:block;margin-top:7px;font:600 15px/1.3 var(--f-body)}
+.proj{padding-block:8px 72px;margin-bottom:72px;border-bottom:1px solid var(--rule)}
+.proj:last-of-type{border-bottom:0;margin-bottom:0}
+.proj-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font:500 11.5px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.proj-meta .dm{color:var(--ink);display:flex;align-items:center;gap:8px}
+.proj-meta .dm::before{content:"";width:9px;height:9px;background:var(--accent);display:block}
+.proj-meta .st{border:1px solid var(--rule);padding:5px 7px;border-radius:2px}
+.proj h3{font:750 clamp(26px,3.3vw,40px)/1.06 var(--f-display);font-stretch:110%;letter-spacing:-.012em;max-width:22em}
+.proj .sub{margin-top:12px;font-size:18px;line-height:1.5;color:var(--ink-2);max-width:40em}
+.proj .plate{margin-top:28px}
+.proj-body{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px;margin-top:30px}
+.proj-text p{color:var(--ink-2);max-width:40em}
+.applies{margin-top:20px;padding:14px 16px;border-left:2px solid var(--accent);background:var(--sheet);font-size:15.5px;line-height:1.55;color:var(--ink)}
+.applies .k{display:block;font:500 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:7px}
+.stack{display:flex;flex-wrap:wrap;gap:6px 0;margin-top:20px;font:500 12px/1.4 var(--f-mono);color:var(--muted)}
+.stack li:not(:last-child)::after{content:"/";margin:0 9px;color:var(--rule)}
+.metrics{display:grid;gap:0;border-top:1px solid var(--ink);align-content:start}
+.metric{padding:16px 0 15px;border-bottom:1px solid var(--rule-soft)}
+.metric .v{font:700 clamp(24px,2.5vw,30px)/1.05 var(--f-display);font-stretch:108%;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.metric .l{margin-top:7px;font-size:14px;line-height:1.45;color:var(--ink-2)}
+.schem{background:var(--sheet)}
+.schem svg{display:block;width:100%;height:auto}
+.schem .ax{stroke:var(--rule);stroke-width:1}
+.schem .grid{stroke:var(--rule-soft);stroke-width:1}
+.schem .now{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 4}
+.schem .hist{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round}
+.schem .med{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linejoin:round}
+.schem .b90{fill:var(--accent);fill-opacity:.12;stroke:none}
+.schem .b50{fill:var(--accent);fill-opacity:.24;stroke:none}
+.schem .plan{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:6 5}
+.schem .heat{fill:none;stroke:var(--ink-2);stroke-width:2}
+.schem text{fill:var(--muted);font:500 12px var(--f-mono)}
+.schem text.k{fill:var(--ink)}
+.schem text.a{fill:var(--accent-ink)}
+.phd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:56px;padding:36px;background:var(--sheet);border:1px solid var(--rule);border-radius:4px}
+.phd h3{font-size:clamp(24px,2.8vw,32px)}
+.phd .papers li{padding:13px 0;border-bottom:1px solid var(--rule-soft);display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px}
+.phd .papers li:first-child{padding-top:0}
+.phd .papers .vn{font:500 11.5px/1.5 var(--f-mono);letter-spacing:.04em;color:var(--muted)}
+.phd .papers .tt{font-size:15px;line-height:1.45}
+.award{display:inline-block;margin-top:6px;font:500 10.5px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--paper);background:var(--accent-ink);padding:5px 7px;border-radius:2px}
+
+/* ---------- approach ---------- */
+.approach{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--rule)}
+.ap{padding:28px 32px 30px 0;border-bottom:1px solid var(--rule-soft)}
+.ap:nth-child(even){padding-left:32px;padding-right:0;border-left:1px solid var(--rule-soft)}
+.ap h3{font:700 22px/1.2 var(--f-display);font-stretch:108%}
+.ap p{margin-top:10px;color:var(--ink-2);font-size:16px}
+.ev{margin-top:16px;display:grid;gap:8px}
+.ev li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;font-size:14px;line-height:1.45;color:var(--ink-2);padding-top:8px;border-top:1px dashed var(--rule)}
+.ev a{font:500 11px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink);text-decoration:none;white-space:nowrap}
+.ev a:hover{text-decoration:underline}
+
+/* ---------- experience ---------- */
+.xp{display:grid;gap:0;border-top:1px solid var(--rule)}
+.job{display:grid;grid-template-columns:200px minmax(0,1fr) 220px;gap:32px;padding:30px 0;border-bottom:1px solid var(--rule-soft)}
+.job .when{font:500 12.5px/1.6 var(--f-mono);color:var(--muted);letter-spacing:.02em}
+.job .when b{display:block;color:var(--ink);font-weight:500}
+.job h3{font:700 21px/1.25 var(--f-display);font-stretch:106%}
+.job .org{margin-top:4px;color:var(--ink-2);font-size:15.5px}
+.job ul{margin-top:14px;display:grid;gap:7px}
+.job li{position:relative;padding-left:18px;font-size:15.5px;line-height:1.5;color:var(--ink-2)}
+.job li::before{content:"";position:absolute;left:0;top:.68em;width:8px;height:1px;background:var(--ink-2)}
+.job .doms{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.chip{font:500 11px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:6px 8px;border:1px solid var(--rule);border-radius:2px;color:var(--ink-2);white-space:nowrap}
+
+/* ---------- publications ---------- */
+.pubs{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:56px}
+.pubs h3{font:500 12px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-bottom:14px;border-bottom:1px solid var(--ink)}
+.pl li{padding:16px 0;border-bottom:1px solid var(--rule-soft)}
+.pl .tt{font-weight:600;font-size:16px;line-height:1.4}
+.pl .au{margin-top:5px;font-size:14px;color:var(--muted)}
+.pl .au b{color:var(--ink);font-weight:600}
+.pl .vn{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font:500 12px/1.4 var(--f-mono);color:var(--ink-2)}
+.pl .vn a{color:var(--accent-ink);text-decoration:none}
+.pl .vn a:hover{text-decoration:underline}
+.pl .award{margin-top:0}
+.pl.rev .tt{font-weight:500;font-size:15px}
+.pl.rev .vn{color:var(--muted)}
+
+/* ---------- education / teaching ---------- */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+.two h3{font:500 12px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-bottom:14px;border-bottom:1px solid var(--ink)}
+.ed li{padding:18px 0;border-bottom:1px solid var(--rule-soft);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px}
+.ed .tt{font-weight:600;font-size:16px;line-height:1.4}
+.ed .wh{font:500 12px/1.6 var(--f-mono);color:var(--muted);white-space:nowrap;text-align:right}
+.ed .sm{grid-column:1/-1;font-size:14.5px;color:var(--ink-2)}
+.ed .sm b{color:var(--accent-ink);font-weight:600}
+
+/* ---------- skills ---------- */
+.skills{border-top:1px solid var(--rule)}
+.sk{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;padding:18px 0;border-bottom:1px solid var(--rule-soft)}
+.sk dt{font:500 12px/1.9 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sk dd{margin:0;font-size:15.5px;line-height:1.65;color:var(--ink-2)}
+.sk dd span{display:inline-block}
+.sk dd span:not(:last-child)::after{content:"·";margin:0 .55em;color:var(--rule)}
+.sk dd b{color:var(--ink);font-weight:600}
+
+/* ---------- contact ---------- */
+.contact{margin-top:96px;background:var(--band);color:var(--band-fg)}
+.contact .wrap{padding-block:72px 64px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:56px;align-items:end}
+.contact .ref{color:var(--band-mute)}
+.contact h2{font:800 clamp(34px,5.2vw,64px)/.98 var(--f-display);font-stretch:118%;letter-spacing:-.015em;text-transform:uppercase}
+.contact h2 span{color:var(--accent)}
+.contact p{margin-top:18px;font-size:17px;color:var(--band-fg);opacity:.82;max-width:30em}
+.cl{display:grid;border-top:1px solid var(--band-mute)}
+.cl div{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--band-rule)}
+.cl .k{font:500 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--band-mute)}
+.cl .v{font-size:15.5px;min-width:0;overflow-wrap:anywhere}
+.cl a{text-decoration:none}
+.cl a:hover{color:var(--accent)}
+.copy{font:500 11px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;background:transparent;color:inherit;border:1px solid var(--band-mute);padding:7px 9px;border-radius:2px;cursor:pointer}
+.copy:hover{border-color:var(--accent);color:var(--accent)}
+.foot{font:500 11.5px/1.6 var(--f-mono);color:var(--band-mute);padding-block:0 32px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;border-top:1px solid var(--band-rule);padding-top:20px}
+
+/* ---------- load moment: the axis triad draws itself ---------- */
+@media (prefers-reduced-motion: no-preference){
+  .coord .ax::before{transform-origin:left;animation:axis .7s cubic-bezier(.3,.7,.2,1) both}
+  .coord div:nth-child(2) .ax::before{animation-delay:.12s}
+  .coord div:nth-child(3) .ax::before{animation-delay:.24s}
+  @keyframes axis{from{transform:scaleX(.15)}to{transform:scaleX(1)}}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:1020px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:40px;padding-block:44px 44px}
+  .proof .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .proof .p:nth-child(3){border-left:0;padding-left:0}
+  .proof .p:nth-child(n+3){border-top:1px solid var(--rule-soft)}
+  .job{grid-template-columns:160px minmax(0,1fr)}
+  .job .doms{grid-column:2;flex-direction:row;flex-wrap:wrap}
+  .index{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:880px){
+  .mx-scroll{display:none}
+  .mx-list{display:grid;gap:0;border-top:1px solid var(--ink)}
+  .ml{padding:18px 0;border-bottom:1px solid var(--rule-soft)}
+  .ml h3{font:600 16px/1.3 var(--f-body)}
+  .ml .pips{margin-top:8px}
+  .ml ul{margin-top:12px;display:grid;gap:8px}
+  .ml li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;font-size:14px;line-height:1.45;color:var(--ink-2)}
+  .ml li .dn{font:500 11px/1.5 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .ml li a{color:var(--accent-ink);font:500 11px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;margin-left:6px;white-space:nowrap}
+  .sec-head{grid-template-columns:minmax(0,1fr);gap:16px}
+  .proj-body{grid-template-columns:minmax(0,1fr);gap:28px}
+  .phd{grid-template-columns:minmax(0,1fr);gap:28px;padding:24px}
+  .approach{grid-template-columns:minmax(0,1fr)}
+  .ap,.ap:nth-child(even){padding:24px 0;border-left:0}
+  .pubs,.two{grid-template-columns:minmax(0,1fr);gap:44px}
+  .contact .wrap{grid-template-columns:minmax(0,1fr);gap:36px}
+  section.sec{padding-block:64px 16px}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .top .wrap{gap:10px}
+  .mark small{display:none}
+  .nav a{padding:9px 7px;font-size:11px}
+  .nav{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent);padding-right:18px}
+  .spec{grid-template-columns:minmax(0,1fr)}
+  .spec dt{padding-bottom:0;border-bottom:0}
+  .spec dd{padding-top:2px}
+  .coord{grid-template-columns:minmax(0,1fr)}
+  .coord div{border-left:0;border-top:1px solid var(--rule-soft)}
+  .coord div:first-child{border-top:0}
+  .proof .p{padding:20px 14px 18px}
+  .proof .p:nth-child(odd){padding-left:0}
+  .job{grid-template-columns:minmax(0,1fr);gap:10px}
+  .job .doms{grid-column:auto}
+  .index{grid-template-columns:minmax(0,1fr)}
+  .sk{grid-template-columns:minmax(0,1fr);gap:4px}
+  .phd .papers li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .ed li{grid-template-columns:minmax(0,1fr)}
+  .ed .wh{text-align:left}
+  .cl div{grid-template-columns:minmax(0,1fr) auto}
+  .cl .k{grid-column:1/-1}
+  .ml li{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Henry Shen, back to top">
+      <svg class="triad" viewBox="0 0 24 24" aria-hidden="true"><line class="z" x1="9" y1="15" x2="9" y2="2"/><line class="y" x1="9" y1="15" x2="22" y2="15"/><line class="x" x1="9" y1="15" x2="2" y2="22"/><circle cx="9" cy="15" r="2.2"/></svg>
+      <b>H. SHEN</b><small>Robotics · CV</small>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#methods">Methods</a>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#publications">Papers</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme" id="theme-toggle" type="button" aria-label="Switch light or dark theme">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero" aria-labelledby="name">
+  <div class="wrap">
+    <div>
+      <div class="id">
+        <img src="assets/img/henry.jpg" alt="Portrait of Henry Shen" width="72" height="72">
+        <div class="eyebrow"><strong>Dr.-Ing. · Robotics &amp; Computer Vision</strong><br>Postdoc, Max Planck Institute for Plasma Physics</div>
+      </div>
+      <h1 class="name" id="name"><span>Henry</span><span class="s2">Shen</span></h1>
+      <p class="aka">ZHENGCHENG SHEN · BERLIN, GERMANY</p>
+      <p class="lead">I build robots that see, plan and act: <em>vision-language-action policies</em> for manipulation, semantic navigation for mobile robots, and the 3D perception underneath. I carry the same methods into <em>fusion energy, manufacturing and telecom</em>, wherever a machine has to understand what its sensors show.</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:zhengcheng.shen@ipp.mpg.de"><span class="k">Email</span><span class="email">zhengcheng.shen@ipp.mpg.de</span></a>
+        <a class="btn" href="https://scholar.google.com/citations?user=RBpCL4QAAAAJ&amp;hl=en" target="_blank" rel="noopener"><span class="k">Scholar</span>Google Scholar ↗</a>
+      </div>
+    </div>
+
+    <div class="hero-side">
+      <figure class="hero-fig">
+        <div class="plate">
+          <video class="vid" muted loop playsinline autoplay preload="auto" poster="assets/img/hero_dualarm.jpg" width="960" height="540" aria-label="Grid of twelve dual-arm robot tasks recorded in simulation">
+            <source src="assets/video/hero_dualarm.mp4" type="video/mp4">
+          </video>
+          <span class="tag-rec"><i></i>Dual-arm · 12 tasks</span>
+        </div>
+        <figcaption class="cap"><b>VLMA data engine.</b> Token-level replays on twelve RoboTwin 2.0 dual-arm tasks: open the microwave, stack bowls, hang a mug, hand over a block.</figcaption>
+      </figure>
+      <div class="coord" aria-label="Three axes of the profile">
+        <div><span class="ax x">See</span><p>3D perception, grounding, RGB-D, segmentation</p></div>
+        <div><span class="ax y">Plan</span><p>Motion planning, DRL navigation, anticipation</p></div>
+        <div><span class="ax z">Act</span><p>VLA policies, grasping, bimanual skills</p></div>
+      </div>
+      <dl class="spec">
+        <dt>Now</dt><dd>VLA manipulation research and machine learning for the Wendelstein 7-X fusion experiment</dd>
+        <dt>Robotics</dt><dd>VLA policies (π0.5, OpenVLA-OFT, X-VLA) · motion planning · grasping · navigation · RGB-D and point clouds</dd>
+        <dt>Industry</dt><dd>Fusion energy · additive manufacturing · 5G and machine-to-machine · service robots</dd>
+        <dt>Track</dt><dd>IROS 2021 Best Technical Paper finalist · 5 papers at IROS/ICRA · M.Sc. top 1 %</dd>
+        <dt>Languages</dt><dd>German (fluent) · English (fluent) · Chinese (native)</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROOF ================= -->
+<section class="proof" aria-label="Headline results">
+  <div class="wrap">
+    <div class="p"><div class="v num">88.8<small>%</small></div><p class="l">task success on 50 bimanual tasks with learned hand-offs, up from 73.2 % for π0.5 alone</p><p class="d">Manipulation</p></div>
+    <div class="p"><div class="v num">5.1<small>×</small></div><p class="l">fewer vision-language-model calls per pick-and-place episode, at the same 100 % success</p><p class="d">Manipulation</p></div>
+    <div class="p"><div class="v num">−51<small>%</small></div><p class="l">10-second forecast error of divertor temperatures on the W7-X fusion experiment</p><p class="d">Fusion energy</p></div>
+    <div class="p"><div class="v">IROS<small>’21</small></div><p class="l">Best Technical Paper Award finalist for spatial imagination in mobile robots</p><p class="d">Mobile robots</p></div>
+  </div>
+</section>
+
+<!-- ================= METHODS × APPLICATIONS ================= -->
+<section class="sec" id="methods" aria-labelledby="methods-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="ref">Methods × applications</p>
+        <h2 class="h2" id="methods-h">One toolkit, five industries</h2>
+      </div>
+      <p class="sec-intro">Rows are methods I work with; columns are the domains where I have applied them. Every filled cell names the concrete system and links to the project or role behind it. Hover a cell to trace its row and column.</p>
+    </div>
+    <div class="mx-scroll"><table class="mx" id="mx"></table></div>
+    <div class="mx-list" id="mx-list"></div>
+    <div class="mx-foot" id="mx-foot"></div>
+  </div>
+</section>
+
+<!-- ================= WORK ================= -->
+<section class="sec" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="ref">Selected work · 2024–2026</p>
+        <h2 class="h2" id="work-h">From grasping to fusion diagnostics</h2>
+      </div>
+      <p class="sec-intro">Seven recent projects. Four on robot manipulation with vision-language-action policies, one on service robots that navigate among people, two on the Wendelstein 7-X stellarator. Each lists what it achieved and where the method applies beyond the lab.</p>
+    </div>
+
+    <nav class="index" aria-label="Project index">
+      <a href="#sketchrelay"><span class="d">Manipulation</span><span class="t">Pass the Baton</span></a>
+      <a href="#vlma"><span class="d">Manipulation</span><span class="t">VLMA</span></a>
+      <a href="#sketch"><span class="d">Manipulation · real robot</span><span class="t">Grasps that transfer</span></a>
+      <a href="#locwords"><span class="d">Manipulation</span><span class="t">Location words</span></a>
+      <a href="#afteryou"><span class="d">Service robots</span><span class="t">AfterYou</span></a>
+      <a href="#reflection"><span class="d">Fusion energy</span><span class="t">Reflection removal</span></a>
+      <a href="#forecast"><span class="d">Fusion energy</span><span class="t">Knowing the Plan</span></a>
+      <a href="#phd"><span class="d">Mobile robots · 2020–24</span><span class="t">Doctoral research</span></a>
+    </nav>
+
+    <!-- SketchRelay -->
+    <article class="proj" id="sketchrelay">
+      <div class="proj-meta"><span class="dm">Robot manipulation</span><span>2026</span><span class="st">Under review</span></div>
+      <h3>Pass the Baton</h3>
+      <p class="sub">Sketch-guided hand-offs between a motion planner and a vision-language-action policy.</p>
+      <figure class="plate">
+        <video class="vid" muted loop playsinline preload="none" poster="assets/img/sketchrelay.jpg" width="1120" height="560" aria-label="Robot stamps a seal on a mat after a planner hands control to the policy">
+          <source src="assets/video/sketchrelay.mp4" type="video/mp4">
+        </video>
+      </figure>
+      <p class="cap"><b>Objects moved off their training positions.</b> The planner carries the gripper to a learned hand-off, π0.5 grasps and stamps the seal, the planner lifts away. Bar: blue is the planner, green is π0.5.</p>
+      <div class="proj-body">
+        <div class="proj-text">
+          <p>VLA policies make contact well from states their demonstrations visit, and fail more often when they must get there themselves. In SketchRelay a person sketches the task on the camera image, a motion planner (cuRobo) carries the gripper, and the unchanged π0.5 policy makes every contact. A conditional flow-matching model predicts where to hand over control from the object's sensed point cloud, trained only on the expert's pre-contact poses. At run time the system reads only camera images, calibration and joint encoders.</p>
+          <p class="applies"><span class="k">Where it applies</span>Cells where parts never sit exactly where the demonstrations put them: kitting, machine tending, lab automation. One learned contact skill keeps working across new layouts.</p>
+          <ul class="stack"><li>cuRobo</li><li>π0.5</li><li>Flow matching</li><li>Grounding DINO</li><li>SAM 2</li><li>RoboTwin 2.0</li></ul>
+        </div>
+        <div class="metrics">
+          <div class="metric"><div class="v">73.2 → 88.8 %</div><p class="l">task success on 50 bimanual tasks, objects placed as in training</p></div>
+          <div class="metric"><div class="v">38.9 → 54.8 %</div><p class="l">task success with objects moved anywhere on the table</p></div>
+          <div class="metric"><div class="v">0.7 cm · 4°</div><p class="l">median distance of learned grasp hand-offs from the expert's pose</p></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- VLMA -->
+    <article class="proj" id="vlma">
+      <div class="proj-meta"><span class="dm">Robot manipulation</span><span>2026</span><span class="st">Ongoing</span></div>
+      <h3>VLMA</h3>
+      <p class="sub">The vision-language model picks the direction. A learned action layer picks the amount.</p>
+      <figure class="plate">
+        <video class="vid" muted loop playsinline preload="none" poster="assets/img/vlma.jpg" width="1200" height="382" aria-label="Two robots open a microwave side by side; the fixed-step one fails after 57 calls, VLMA succeeds in 18">
+          <source src="assets/video/vlma.mp4" type="video/mp4">
+        </video>
+      </figure>
+      <p class="cap"><b>Same seed, same scripted VLM.</b> A fixed 2 cm step slips off the microwave handle after 57 calls. VLMA with its wrist model opens the door in 18.</p>
+      <div class="proj-body">
+        <div class="proj-text">
+          <p>A vision-language model can steer a robot with bare action tokens such as MV_FWD or GRASP, but it cannot estimate metric distances, so a fixed step costs dozens of slow model calls. VLMA keeps the VLM in charge of direction and predicts how far to move from RGB-D views, pose estimates and DINOv3 features. Training labels come for free by merging repeated tokens in recorded rollouts. A data engine turns expert waypoints into token-level demonstrations for dual-arm and Franka robots, and a learned 10 Hz middle layer runs the Franka stack without any simulator state.</p>
+          <p class="applies"><span class="k">Where it applies</span>Any robot driven by a large model, where every call costs time and money. VLM time per pick-and-place episode drops from 157 s to 39 s.</p>
+          <ul class="stack"><li>MuJoCo</li><li>RoboTwin 2.0</li><li>openpi π0.5 (LoRA)</li><li>DINOv3</li><li>OWLv2</li><li>Web UI</li></ul>
+        </div>
+        <div class="metrics">
+          <div class="metric"><div class="v">5.1×</div><p class="l">fewer VLM calls than a fixed 2 cm step, at the same 100 % success on 100 unseen scenes</p></div>
+          <div class="metric"><div class="v">49 / 50</div><p class="l">microwave doors opened with the wrist router (fixed step: 2 / 30)</p></div>
+          <div class="metric"><div class="v">144 / 180</div><p class="l">Franka episodes on 18 tasks solved with no simulator state at run time</p></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- SketcH -->
+    <article class="proj" id="sketch">
+      <div class="proj-meta"><span class="dm">Robot manipulation</span><span>Real robot</span><span>2026</span><span class="st">Under review</span></div>
+      <h3>Which VLAs learn a grasp that transfers?</h3>
+      <p class="sub">A modular harness that tests the grasp skill of eight VLA policies when objects move to new positions.</p>
+      <figure class="plate">
+        <video class="vid" muted loop playsinline preload="none" poster="assets/img/sketch_real.jpg" width="1120" height="458" aria-label="Real Franka robot: from the ready pose it goes to the trained spot; started near the sponge it grasps it">
+          <source src="assets/video/sketch_real.mp4" type="video/mp4">
+        </video>
+      </figure>
+      <p class="cap"><b>Real Franka, four demonstrations at one spot.</b> From the ready pose the policy drives to its trained corner. Started 8 to 10 cm from the sponge, it grasps it at a position it never saw.</p>
+      <div class="proj-body">
+        <div class="proj-text">
+          <p>On LIBERO-PRO's position swap, eight VLAs that score 96.8 to 100 % on LIBERO-Object fall to 0 to 18 %. An end-to-end score cannot say whether the grasp or the approach failed. SketcH grounds the target with SAM 2 and depth, moves the gripper next to it with a planner, and leaves only the pick to the policy. Probes of each policy's internal features show that six of the eight encode where the robot is more strongly than the target object.</p>
+          <p class="applies"><span class="k">Where it applies</span>Acceptance testing before buying or deploying a robot foundation model: measure the skill you need, separately from the end-to-end score.</p>
+          <ul class="stack"><li>π0.5</li><li>OpenVLA-OFT</li><li>X-VLA</li><li>UniVLA</li><li>SAM 2</li><li>LIBERO-PRO</li><li>Franka Panda</li></ul>
+        </div>
+        <div class="metrics">
+          <div class="metric"><div class="v">0–18 → 21–87 %</div><p class="l">task success of eight VLAs, end to end against only the pick delegated</p></div>
+          <div class="metric"><div class="v">≈ 5 demos</div><p class="l">per object teach π0.5 a grasp that transfers, within about two epochs</p></div>
+          <div class="metric"><div class="v">10 / 20</div><p class="l">real-robot grasps at unseen positions after training on four demonstrations</p></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Location words -->
+    <article class="proj" id="locwords">
+      <div class="proj-meta"><span class="dm">Robot manipulation</span><span>2026</span><span class="st">Under review</span></div>
+      <h3>A few minutes of robot motion make location words usable for a VLA</h3>
+      <p class="sub">Closing a position shortcut with a gripper crop, location words and 18 minutes of scripted motion.</p>
+      <figure class="plate">
+        <video class="vid" muted loop playsinline preload="none" poster="assets/img/locwords.jpg" width="1200" height="466" aria-label="Three policies on the same swapped layout; only the one trained with motion data succeeds">
+          <source src="assets/video/locwords.mp4" type="video/mp4">
+        </video>
+      </figure>
+      <p class="cap"><b>Same swapped layout, three policies.</b> Left: the released SimVLA returns to the old spot. Middle: location words without motion data. Right: words plus autonomous motion data picks the right object.</p>
+      <div class="proj-body">
+        <div class="proj-text">
+          <p>In LIBERO-Object every object starts near the same spot in all of its demonstrations, so a policy can learn the place instead of the object. When objects swap positions, it drives to the old spot. The fix closes the pixel route: the policy sees a 30 cm crop around its gripper and receives the target's direction as words, computed at run time from SAM 2 and depth. Words alone were not enough. Adding 18 recorded minutes of scripted, grasp-free robot motion, with no new human demonstrations, lifted the policy from 14 to 73 of 100 swapped episodes.</p>
+          <p class="applies"><span class="k">Where it applies</span>Fixing a deployment failure with a few minutes of autonomous robot data and no extra human teleoperation.</p>
+          <ul class="stack"><li>SimVLA</li><li>LIBERO-PRO</li><li>SAM 2</li><li>Depth grounding</li><li>McNemar tests</li></ul>
+        </div>
+        <div class="metrics">
+          <div class="metric"><div class="v">14 → 73</div><p class="l">of 100 swapped episodes solved end to end</p></div>
+          <div class="metric"><div class="v">18 min</div><p class="l">of recorded scripted motion; no grasps, no new human demonstrations</p></div>
+          <div class="metric"><div class="v">94 vs 68</div><p class="l">of 100 episodes inside a grasp harness, retrained against released policy</p></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- AfterYou -->
+    <article class="proj" id="afteryou">
+      <div class="proj-meta"><span class="dm">Mobile &amp; service robots</span><span>2026</span><span class="st">In preparation</span></div>
+      <h3>AfterYou</h3>
+      <p class="sub">A memory benchmark for robots that navigate among people.</p>
+      <figure class="plate">
+        <video class="vid" muted loop playsinline preload="none" poster="assets/img/afteryou.jpg" width="1120" height="612" aria-label="Simulated hallway with an elevator; people step out while the robot waits">
+          <source src="assets/video/afteryou.mp4" type="video/mp4">
+        </video>
+      </figure>
+      <p class="cap"><b>The elevator task.</b> The robot may go in only after the last person has stepped out. Top: instruction and event log. Left: the robot's camera. Right: a map of the hall.</p>
+      <div class="proj-body">
+        <div class="proj-text">
+          <p>A service robot in a hospital, office or hotel keeps having to answer one question: what have the people around me already done? Existing memory benchmarks ask robots to remember static things and treat moving people as obstacles. AfterYou adds 15 closed-loop tasks in Habitat 3.0 with animated people, in four suites (counting, permanence, reference, imitation), tested on held-out building layouts. The proposed event-pointer reader stores per-frame events with DINOv3 (who crossed which door, and when) and reads them through a pointer to the person the instruction names.</p>
+          <p class="applies"><span class="k">Where it applies</span>Hospitals, hotels and offices, where a robot must wait, follow or yield based on what people did earlier.</p>
+          <ul class="stack"><li>Habitat 3.0</li><li>DINOv3</li><li>SigLIP baselines</li><li>Causal memory</li></ul>
+        </div>
+        <div class="metrics">
+          <div class="metric"><div class="v">.448 vs .153</div><p class="l">15-task success, event-pointer reader against the official SigLIP baseline</p></div>
+          <div class="metric"><div class="v">15 tasks</div><p class="l">in four suites, each with easy, medium and hard tiers</p></div>
+          <div class="metric"><div class="v">50</div><p class="l">test episodes per task, on building layouts never seen in training</p></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Reflection removal -->
+    <article class="proj" id="reflection">
+      <div class="proj-meta"><span class="dm">Fusion energy</span><span>Wendelstein 7-X</span><span>2026</span><span class="st">Validated on held-out days</span></div>
+      <h3>Reflection removal for W7-X infrared thermography</h3>
+      <p class="sub">A physics-based, self-supervised correction for all ten divertor cameras.</p>
+      <figure class="plate">
+        <img src="assets/img/reflection.jpg" alt="Three infrared panels of the W7-X divertor: measured, corrected and the removed reflection" width="1600" height="426" loading="lazy">
+      </figure>
+      <p class="cap"><b>Camera AEA30, peak frame.</b> Left: apparent temperature as measured. Middle: after correction. Right: the reflected light removed, up to 131 K. The hot strike line keeps its temperature.</p>
+      <div class="proj-body">
+        <div class="proj-text">
+          <p>Light from hot strike lines reflects off other plasma-facing tiles and makes cold surfaces look hot, exactly where it matters for machine protection. The correction works in the camera's raw digital levels, which are linear in radiance. A per-camera reflection operator, ray-traced from the calibrated view and the vessel CAD model, turns a Transformer U-Net's soft emission mask into the reflected signal, which is subtracted before the temperature lookup. The network trains without ground truth, under an asymmetric loss that never lets it claim more light than the camera measured.</p>
+          <p class="applies"><span class="k">Where it applies</span>Infrared inspection of shiny metal parts in general: a physical forward model plus a self-supervised network, with no labelled data needed.</p>
+          <ul class="stack"><li>NVIDIA OptiX</li><li>Ray tracing</li><li>Transformer U-Net</li><li>PyTorch</li><li>HPC · AMD MI300A</li></ul>
+        </div>
+        <div class="metrics">
+          <div class="metric"><div class="v">10 cameras</div><p class="l">each with its own reflection operator, amplitude and fine-tuned model</p></div>
+          <div class="metric"><div class="v">0 pixels</div><p class="l">raised above their measurement in 6,451 held-out frames</p></div>
+          <div class="metric"><div class="v">up to 292 K</div><p class="l">of false heat removed at a camera's hottest held-out frame</p></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Knowing the Plan -->
+    <article class="proj" id="forecast">
+      <div class="proj-meta"><span class="dm">Fusion energy</span><span>Wendelstein 7-X</span><span>2026</span><span class="st">In preparation</span></div>
+      <h3>Knowing the Plan</h3>
+      <p class="sub">Forecasting divertor surface temperatures 10 seconds ahead from measured history and the planned experiment programme.</p>
+      <figure class="plate schem">
+        <svg viewBox="0 0 960 330" role="img" aria-labelledby="schem-t">
+          <title id="schem-t">Schematic: 10 s of measured temperature history and 20 s of the planned heating programme go in; a 10 s forecast with 50 and 90 percent bands comes out.</title>
+          <line class="grid" x1="80" y1="60" x2="920" y2="60"/><line class="grid" x1="80" y1="110" x2="920" y2="110"/><line class="grid" x1="80" y1="160" x2="920" y2="160"/>
+          <line class="ax" x1="80" y1="200" x2="920" y2="200"/>
+          <line class="ax" x1="80" y1="290" x2="920" y2="290"/>
+          <!-- 90 % and 50 % bands, t = 0..10 s (x 360..640) -->
+          <polygon class="b90" points="360,96 416,86 472,84 528,90 584,112 640,140 640,196 584,176 528,140 472,118 416,108 360,96"/>
+          <polygon class="b50" points="360,96 416,92 472,92 528,100 584,128 640,156 640,182 584,160 528,124 472,106 416,100 360,96"/>
+          <polyline class="hist" points="80,182 108,180 136,170 164,148 192,126 220,112 248,104 276,100 304,98 332,97 360,96"/>
+          <polyline class="med" points="360,96 416,96 472,98 528,111 584,144 640,170"/>
+          <line class="now" x1="360" y1="40" x2="360" y2="300"/>
+          <!-- heating: measured (solid) and planned (dashed) -->
+          <polyline class="heat" points="80,284 128,284 128,236 360,236"/>
+          <polyline class="plan" points="360,236 528,236 528,284 920,284"/>
+          <text class="k" x="88" y="52">measured max. temperature</text>
+          <text class="a" x="420" y="76">forecast median · 50 / 90 % bands</text>
+          <text x="88" y="228">heating, measured</text>
+          <text x="372" y="228">heating, planned before the shot</text>
+          <text class="k" x="368" y="316">now</text>
+          <text x="80" y="316">−10 s</text>
+          <text x="626" y="316">+10 s</text>
+          <text x="890" y="316">+20 s</text>
+          <text x="660" y="176">forecast horizon</text>
+        </svg>
+      </figure>
+      <p class="cap"><b>Schematic of the setup.</b> Illustrative curves, not measured data. The model reads 10 s of history and 20 s of the plan; it knows heating stops at +6 s before the temperature shows it.</p>
+      <div class="proj-body">
+        <div class="proj-text">
+          <p>The infrared protection system of W7-X reacts once a tile is already hot. Yet much of a plasma's near future is written down in advance: heating waveforms, radiation targets, impurity seeding and pellet timing. ForecastNet+, a probabilistic encoder–decoder, reads 10 s of measured history and 20 s of the planned programme and predicts quantile trajectories for 30 divertor parts. The dataset of 3,150 programs from two campaigns is built leakage-free, taking the plan from an announcement published before the plasma starts. The value of the plan holds in three independent model families: physics, gradient boosting and neural.</p>
+          <p class="applies"><span class="k">Where it applies</span>Predictive machine protection for any plant that runs on a schedule: furnaces, turbines, battery and chemical processes.</p>
+          <ul class="stack"><li>PyTorch</li><li>Quantile regression</li><li>Conformal prediction</li><li>LightGBM</li><li>Physics baselines</li></ul>
+        </div>
+        <div class="metrics">
+          <div class="metric"><div class="v">432 → 210 K</div><p class="l">10 s hot-point error, persistence against ForecastNet+ (−51 %)</p></div>
+          <div class="metric"><div class="v">3,150</div><p class="l">plasma programs from campaigns OP2.3 and OP2.4</p></div>
+          <div class="metric"><div class="v">7.3 %</div><p class="l">exceedance of the calibrated 90 % upper bound on held-out days</p></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- PhD -->
+    <article class="proj" id="phd">
+      <div class="phd">
+        <div>
+          <div class="proj-meta"><span class="dm">Mobile robots</span><span>TU Berlin · 2020–2024</span></div>
+          <h3>Doctoral research: semantic perception and anticipation for mobile robots</h3>
+          <p class="sub">Robots that imagine the space they cannot see yet, localise objects from 2D segmentation, and plan with deep reinforcement learning inside ROS. Synthetic training data from Habitat-Sim throughout.</p>
+          <p class="applies"><span class="k">Where it applies</span>Warehouse and hospital robots that navigate crowded, partly unknown buildings.</p>
+        </div>
+        <ul class="papers">
+          <li><span class="vn">IROS 2021</span><div><div class="tt">Spatial Imagination With Semantic Cognition for Mobile Robots</div><span class="award">Best Technical Paper finalist</span></div></li>
+          <li><span class="vn">IROS 2023</span><div class="tt">2D Segmentation to Object Localization: Perception Enhancement with Semantic Information for Mobile Robots</div></li>
+          <li><span class="vn">ICRA 2024</span><div class="tt">HabitatDyn 2.0: Dataset for Spatial Anticipation and Dynamic Object Localization</div></li>
+          <li><span class="vn">ICRA 2022</span><div class="tt">Human-Following and -Guiding in Crowded Environments using Semantic Deep Reinforcement Learning</div></li>
+          <li><span class="vn">IROS 2021</span><div class="tt">Arena-Rosnav: Deep-RL-Based Planning in Conventional Navigation Systems</div></li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= APPROACH ================= -->
+<section class="sec" id="approach" aria-labelledby="approach-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="ref">How I work</p>
+        <h2 class="h2" id="approach-h">Four habits that travel between domains</h2>
+      </div>
+      <p class="sec-intro">The reason one person can work on a dual-arm robot and a fusion camera in the same year: the problems share a structure, and the same engineering habits solve them.</p>
+    </div>
+    <div class="approach">
+      <div class="ap">
+        <h3>Model the physics, learn the rest</h3>
+        <p>Let geometry and physics do what they do reliably, and give the learned model only the part they cannot.</p>
+        <ul class="ev">
+          <li><span>Motion planner carries the gripper; the VLA makes contact</span><a href="#sketchrelay">Pass the Baton</a></li>
+          <li><span>VLM chooses the direction; a learned layer sizes the move</span><a href="#vlma">VLMA</a></li>
+          <li><span>Ray-traced reflection operator; network predicts only a mask</span><a href="#reflection">W7-X IR</a></li>
+        </ul>
+      </div>
+      <div class="ap">
+        <h3>Make data cheap</h3>
+        <p>Labels and training data come from simulation, from logs that already exist, or from a few minutes of autonomous robot time.</p>
+        <ul class="ev">
+          <li><span>Move labels mined from recorded rollouts</span><a href="#vlma">VLMA</a></li>
+          <li><span>18 minutes of scripted motion instead of new human demos</span><a href="#locwords">Location words</a></li>
+          <li><span>Synthetic scenes from Habitat-Sim, MuJoCo and OptiX</span><a href="#phd">PhD · W7-X</a></li>
+        </ul>
+      </div>
+      <div class="ap">
+        <h3>Measure what actually fails</h3>
+        <p>Separate the skills, pair the comparisons, freeze the test set. A number is only useful if it says which part broke.</p>
+        <ul class="ev">
+          <li><span>Harness that isolates the grasp from the approach</span><a href="#sketch">SketcH</a></li>
+          <li><span>Pre-registered runs, McNemar and bootstrap intervals</span><a href="#locwords">Location words</a></li>
+          <li><span>Per-camera invariants on 6,451 held-out frames</span><a href="#reflection">W7-X IR</a></li>
+        </ul>
+      </div>
+      <div class="ap">
+        <h3>Lead, teach, explain</h3>
+        <p>Tech lead and project manager on research teams; I explain complex systems in plain words to engineers, students and operators.</p>
+        <ul class="ev">
+          <li><span>Computer-vision lectures, Industrial Distributed Control Systems</span><a href="#education">Teaching</a></li>
+          <li><span>Supervised robotics and vision student projects, 2022–2024</span><a href="#education">Teaching</a></li>
+          <li><span>Web UIs that let operators drive and record robots live</span><a href="#vlma">VLMA</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section class="sec" id="experience" aria-labelledby="xp-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="ref">Experience</p>
+        <h2 class="h2" id="xp-h">Eight years across research and applied labs</h2>
+      </div>
+      <p class="sec-intro">A Fraunhofer institute, a technical university and a Max Planck institute: telecom and digital twins, then mobile robots and manufacturing, now manipulation and fusion energy.</p>
+    </div>
+    <div class="xp">
+      <div class="job">
+        <p class="when"><b>May 2024 – now</b>Berlin</p>
+        <div>
+          <h3>Postdoctoral Researcher</h3>
+          <p class="org">Max Planck Institute for Plasma Physics (IPP)</p>
+          <ul>
+            <li>Vision-language-action policies for manipulation and grasping: RGB-D inputs, learned hand-offs, token-driven control</li>
+            <li>Video and image data synthesis with vMAE, LLMs and diffusion models to improve VLA performance</li>
+            <li>Reflection modelling with NVIDIA OptiX for realistic simulation; reflection removal for W7-X infrared cameras</li>
+            <li>Probabilistic forecasting of divertor temperatures for machine protection</li>
+          </ul>
+        </div>
+        <div class="doms"><span class="chip">Manipulation</span><span class="chip">Fusion energy</span></div>
+      </div>
+      <div class="job">
+        <p class="when"><b>May 2020 – Mar 2024</b>Berlin</p>
+        <div>
+          <h3>Research Scientist</h3>
+          <p class="org">Technische Universität Berlin</p>
+          <ul>
+            <li>Best Technical Paper Award finalist at IROS 2021</li>
+            <li>Spatial anticipation algorithms for robot navigation; synthetic data generation with Habitat-Sim</li>
+            <li>Real-time 2D/3D navigation simulation built on ROS and Habitat-Sim</li>
+            <li>Synthetic training data and ViT-based anomaly detection for additive manufacturing</li>
+          </ul>
+        </div>
+        <div class="doms"><span class="chip">Mobile robots</span><span class="chip">Manufacturing</span></div>
+      </div>
+      <div class="job">
+        <p class="when"><b>May 2018 – May 2020</b>Berlin</p>
+        <div>
+          <h3>Research Assistant</h3>
+          <p class="org">Fraunhofer Heinrich Hertz Institute (HHI)</p>
+          <ul>
+            <li>Machine-to-machine communication with deep learning models</li>
+            <li>M2M communication protocols for digital twins</li>
+            <li>Object localisation with 5G and machine learning</li>
+          </ul>
+        </div>
+        <div class="doms"><span class="chip">Telecom &amp; IoT</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PUBLICATIONS ================= -->
+<section class="sec" id="publications" aria-labelledby="pub-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="ref">Publications</p>
+        <h2 class="h2" id="pub-h">Peer-reviewed at IROS and ICRA</h2>
+      </div>
+      <p class="sec-intro">Selected papers. Full list on <a href="https://scholar.google.com/citations?user=RBpCL4QAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar ↗</a></p>
+    </div>
+    <div class="pubs">
+      <div>
+        <h3>Conference papers</h3>
+        <ul class="pl">
+          <li><p class="tt">Spatial Imagination With Semantic Cognition for Mobile Robots</p><p class="au"><b>Zhengcheng Shen</b>, Linh Kästner, Jens Lambrecht</p><p class="vn"><span>IROS 2021 · Prague</span><span class="award">Best Technical Paper finalist</span><a href="https://arxiv.org/abs/2104.03638" target="_blank" rel="noopener">arXiv ↗</a></p></li>
+          <li><p class="tt">2D Segmentation to Object Localization: Perception Enhancement with Semantic Information for Mobile Robots</p><p class="au"><b>Zhengcheng Shen</b>, Linh Kästner, Jens Lambrecht</p><p class="vn"><span>IROS 2023 · Detroit</span></p></li>
+          <li><p class="tt">HabitatDyn 2.0: Dataset for Spatial Anticipation and Dynamic Object Localization</p><p class="au"><b>Zhengcheng Shen</b>, Linh Kästner, Yi Gao, Jens Lambrecht</p><p class="vn"><span>ICRA 2024 · Yokohama</span></p></li>
+          <li><p class="tt">Human-Following and -Guiding in Crowded Environments using Semantic Deep-Reinforcement-Learning for Mobile Service Robots</p><p class="au">Linh Kästner, Bassel Fatloun, <b>Zhengcheng Shen</b>, Daniel Gawrisch, Jens Lambrecht</p><p class="vn"><span>ICRA 2022 · Philadelphia</span><a href="https://doi.org/10.1109/ICRA46639.2022.9812111" target="_blank" rel="noopener">DOI ↗</a></p></li>
+          <li><p class="tt">Arena-Rosnav: Towards Deployment of Deep-Reinforcement-Learning-Based Planning into Conventional Autonomous Navigation Systems</p><p class="au">Linh Kästner, Teham Buiyan, Lei Jiao, <b>Zhengcheng Shen</b>, Tuan Anh Le, Jens Lambrecht</p><p class="vn"><span>IROS 2021 · Prague</span><a href="https://arxiv.org/abs/2104.03616" target="_blank" rel="noopener">arXiv ↗</a></p></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Under review and in preparation · 2026</h3>
+        <ul class="pl rev">
+          <li><p class="tt">Pass the Baton: Sketch-Guided Hand-offs Between Motion Planning and Vision-Language-Action Policies</p><p class="vn">Under review</p></li>
+          <li><p class="tt">Which VLAs Learn a Grasp That Transfers to New Object Positions?</p><p class="vn">Under review</p></li>
+          <li><p class="tt">A Few Minutes of Robot Motion Make Location Words Usable for a VLA</p><p class="vn">Under review</p></li>
+          <li><p class="tt">AfterYou: A Memory Benchmark for Robots That Navigate Among People</p><p class="vn">In preparation</p></li>
+          <li><p class="tt">Reflection Removal in Digital Levels for W7-X Infrared Thermography</p><p class="vn">In preparation</p></li>
+          <li><p class="tt">Knowing the Plan: Forecasting W7-X Divertor Surface Temperatures 10 s Ahead</p><p class="vn">In preparation</p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EDUCATION & TEACHING ================= -->
+<section class="sec" id="education" aria-labelledby="ed-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="ref">Education &amp; teaching</p>
+        <h2 class="h2" id="ed-h">TU Berlin and Zhejiang University</h2>
+      </div>
+      <p class="sec-intro">Electrical engineering foundations, then machine learning and robotics, then a doctorate in robotics and computer vision.</p>
+    </div>
+    <div class="two">
+      <div>
+        <h3>Degrees</h3>
+        <ul class="ed">
+          <li><p class="tt">Dr.-Ing., Robotics and Computer Vision</p><p class="wh">2020 – 2024</p><p class="sm">Technische Universität Berlin · <b>IROS Best Technical Paper Award finalist</b></p></li>
+          <li><p class="tt">M.Sc. Electrical Engineering, Machine Learning and Robotics</p><p class="wh">2017 – 2020</p><p class="sm">Technische Universität Berlin · Grade 1.2 (GPA 4.0 / 4.0) · <b>top 1 %</b></p></li>
+          <li><p class="tt">B.Sc. Electrical Engineering</p><p class="wh">2011 – 2015</p><p class="sm">Zhejiang University, Hangzhou · Grade “very good” · top 10 %</p></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Teaching at TU Berlin</h3>
+        <ul class="ed">
+          <li><p class="tt">Industrial Distributed Control Systems</p><p class="wh">2021 – 2023</p><p class="sm">9 credit points · responsible for the computer-vision slides and topics</p></li>
+          <li><p class="tt">Autonomous Agents and Machine Learning</p><p class="wh">2022 – 2024</p><p class="sm">9 credit points · supervised student projects in robotics and computer vision</p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section class="sec" id="skills" aria-labelledby="sk-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="ref">Toolkit</p>
+        <h2 class="h2" id="sk-h">From simulator to real arm</h2>
+      </div>
+      <p class="sec-intro">The tools behind the projects above, grouped by where they sit in a robot system.</p>
+    </div>
+    <dl class="skills">
+      <div class="sk"><dt>Robotics</dt><dd><span><b>ROS</b></span><span>cuRobo motion planning</span><span>Franka Panda</span><span>Intel RealSense</span><span>NVIDIA Jetson</span><span>MuJoCo</span><span>RoboTwin 2.0</span><span>LIBERO</span><span>Habitat-Sim / Habitat 3.0</span></dd></div>
+      <div class="sk"><dt>Robot learning</dt><dd><span><b>VLA fine-tuning (openpi π0.5, LoRA)</b></span><span>OpenVLA-OFT, X-VLA, UniVLA, SimVLA</span><span>Deep reinforcement learning</span><span>Flow matching</span><span>Diffusion models</span><span>Imitation learning</span></dd></div>
+      <div class="sk"><dt>Perception</dt><dd><span><b>SAM 2</b></span><span>Grounding DINO</span><span>OWLv2</span><span>DINOv3</span><span>SigLIP</span><span>Vision Transformers</span><span>RGB-D and point clouds</span><span>Semantic segmentation</span></dd></div>
+      <div class="sk"><dt>Simulation</dt><dd><span><b>NVIDIA OptiX ray tracing</b></span><span>CAD-based scene models</span><span>Synthetic data engines</span><span>Video and image synthesis (vMAE)</span></dd></div>
+      <div class="sk"><dt>ML &amp; data</dt><dd><span><b>PyTorch</b></span><span>TensorFlow</span><span>Hugging Face Transformers</span><span>LightGBM</span><span>Quantile and conformal methods</span><span>Explainable AI</span><span>Audio signal processing</span></dd></div>
+      <div class="sk"><dt>LLM &amp; cloud</dt><dd><span><b>LangChain</b></span><span>LlamaIndex</span><span>ChromaDB</span><span>Elasticsearch</span><span>AWS (Bedrock, Boto3)</span><span>Azure AI</span><span>Google Vertex AI</span><span>Firebase</span></dd></div>
+      <div class="sk"><dt>Engineering</dt><dd><span><b>Python</b></span><span>C / C++</span><span>JavaScript, Node.js</span><span>Docker</span><span>FastAPI / Flask</span><span>Gradio</span><span>MySQL</span><span>Linux</span><span>HPC (AMD MI300A)</span></dd></div>
+      <div class="sk"><dt>Working style</dt><dd><span><b>Tech lead</b></span><span>Project management</span><span>Team leadership</span><span>Analytical decision-making</span><span>Clear technical writing</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <div>
+      <p class="ref">Contact</p>
+      <h2 id="contact-h">Robots that work <span>outside the lab.</span></h2>
+      <p>Interested in robot learning, manipulation or applying robotics and vision methods to an industrial problem? I am happy to talk.</p>
+    </div>
+    <div class="cl">
+      <div><span class="k">Email</span><a class="v email" href="mailto:zhengcheng.shen@ipp.mpg.de" id="email-text">zhengcheng.shen@ipp.mpg.de</a><button class="copy" type="button" id="copy-email">Copy</button></div>
+      <div><span class="k">Scholar</span><a class="v" href="https://scholar.google.com/citations?user=RBpCL4QAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar profile ↗</a><span></span></div>
+      <div><span class="k">Based in</span><span class="v">Berlin, Germany · German citizen</span><span></span></div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="wrap"><span>Henry (Zhengcheng) Shen · Dr.-Ing.</span><span>Results quoted from the project evaluations, October 2026</span></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  /* ---------- theme toggle ---------- */
+  var root=document.documentElement, KEY='hs-theme';
+  try{var saved=localStorage.getItem(KEY); if(saved==='light'||saved==='dark') root.setAttribute('data-theme',saved);}catch(e){}
+  document.getElementById('theme-toggle').addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme');
+    if(!cur){cur=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+    var next=cur==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  });
+
+  /* ---------- methods x applications ---------- */
+  var DOMAINS=[
+    {name:'Robot manipulation', note:'Grasping, pick-and-place, bimanual skills'},
+    {name:'Mobile & service robots', note:'Navigation among people, indoor logistics'},
+    {name:'Fusion energy', note:'W7-X diagnostics, machine protection'},
+    {name:'Manufacturing', note:'Additive manufacturing quality'},
+    {name:'Telecom & IoT', note:'5G, machine-to-machine, digital twins'}
+  ];
+  var LINK={sketchrelay:'Pass the Baton', vlma:'VLMA', sketch:'SketcH', locwords:'Location words', afteryou:'AfterYou', reflection:'W7-X IR', forecast:'Knowing the Plan', phd:'PhD', experience:'Experience', publications:'Papers'};
+  var METHODS=[
+    {name:'Simulation & synthetic data', note:'Simulators, data engines, rendering', cells:[
+      [['RoboTwin data engine: 4,176 token-level demos','vlma'],['18 min of scripted, grasp-free robot motion','locwords']],
+      [['Habitat-Sim data generation; HabitatDyn 2.0 dataset','phd'],['Habitat 3.0 tasks with animated people','afteryou']],
+      [['Reflection operator ray-traced from the vessel CAD (OptiX)','reflection']],
+      [['Synthetic training data for additive manufacturing','experience']],
+      null]},
+    {name:'Foundation models & transformers', note:'VLAs, VLMs, ViTs, self-supervised features', cells:[
+      [['π0.5 LoRA fine-tuning; 8 VLAs benchmarked','sketch']],
+      [['DINOv3 event memory with an identity pointer','afteryou']],
+      [['Transformer U-Net predicts a soft emission mask','reflection']],
+      [['Vision Transformer models for process data','experience']],
+      [['Deep learning for machine-to-machine links','experience']]]},
+    {name:'3D perception & grounding', note:'RGB-D, point clouds, segmentation', cells:[
+      [['SAM 2 + Grounding DINO + depth to object point clouds','sketchrelay']],
+      [['2D segmentation lifted to 3D object positions','phd']],
+      [['Calibrated camera views registered to CAD','reflection']],
+      null,
+      [['Object localisation from 5G signals','experience']]]},
+    {name:'Generative models', note:'Flow matching, diffusion, imagination', cells:[
+      [['Flow matching proposes 64 hand-off poses','sketchrelay'],['Video and image synthesis for VLA training','experience']],
+      [['Spatial imagination of unseen space','phd']],
+      null, null, null]},
+    {name:'Learning with weak labels', note:'Self-supervision, labels from logs', cells:[
+      [['Move labels mined from recorded rollouts','vlma']],
+      null,
+      [['Self-supervised: never claim more light than measured','reflection']],
+      null, null]},
+    {name:'Planning & control', note:'Motion planning, DRL, hybrid stacks', cells:[
+      [['cuRobo planner hands over to the VLA','sketchrelay'],['10 Hz learned middle layer on Franka','vlma']],
+      [['Deep-RL planners inside ROS (Arena-Rosnav)','publications'],['Human following and guiding','publications']],
+      null, null, null]},
+    {name:'Forecasting & anomaly detection', note:'Probabilistic prediction, alarms', cells:[
+      null,
+      [['Spatial anticipation of moving objects','phd']],
+      [['10 s quantile forecasts for 30 divertor parts','forecast']],
+      [['ViT-based anomaly detection','experience']],
+      null]},
+    {name:'Evaluation & benchmarks', note:'Harnesses, paired tests, frozen protocols', cells:[
+      [['Harness isolates the grasp; paired McNemar tests','sketch']],
+      [['15-task memory benchmark among people','afteryou']],
+      [['Invariant checks on 6,451 held-out frames','reflection'],['Test days opened once, frozen protocol','forecast']],
+      null, null]},
+    {name:'Real-time systems & deployment', note:'Hardware, interfaces, compute', cells:[
+      [['Real Franka grasping; camera-only run-time stacks','sketch'],['Web UI to drive and record robots','vlma']],
+      [['Real-time 2D/3D navigation simulation on ROS','experience']],
+      [['Signal chain matched to the real-time system within ±1 DL','reflection']],
+      null,
+      [['M2M protocols for digital twins','experience']]]}
+  ];
+
+  function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  function pips(cells){
+    var n=0, h='';
+    cells.forEach(function(c){ if(c){n++; h+='<i class="f"></i>';} else h+='<i></i>'; });
+    return '<span class="pips" aria-label="Used in '+n+' of 5 domains">'+h+'<span>'+n+'/5</span></span>';
+  }
+
+  var table=document.getElementById('mx');
+  var colCount=DOMAINS.map(function(_,i){return METHODS.filter(function(m){return m.cells[i];}).length;});
+  var thead='<thead><tr><th scope="col"><span class="eyebrow">Method ↓ · Domain →</span></th>';
+  DOMAINS.forEach(function(d,i){
+    thead+='<th scope="col" data-c="'+i+'"><span class="dom">'+esc(d.name)+'</span><span class="dom-n">'+esc(d.note)+'</span><span class="dom-c">'+colCount[i]+' methods</span></th>';
+  });
+  thead+='</tr></thead>';
+  var tbody='<tbody>', total=0;
+  METHODS.forEach(function(m){
+    tbody+='<tr><th scope="row"><span class="meth">'+esc(m.name)+'</span><span class="meth-n">'+esc(m.note)+'</span>'+pips(m.cells)+'</th>';
+    m.cells.forEach(function(c,i){
+      if(!c){tbody+='<td class="empty" data-c="'+i+'" aria-label="not applied">·</td>'; return;}
+      total++;
+      tbody+='<td class="hit" data-c="'+i+'">'+c.map(function(e){
+        return '<a class="e" href="#'+e[1]+'">'+esc(e[0])+'<b>'+esc(LINK[e[1]])+' →</b></a>';
+      }).join('')+'</td>';
+    });
+    tbody+='</tr>';
+  });
+  tbody+='</tbody>';
+  table.innerHTML=thead+tbody;
+  table.addEventListener('mouseover',function(ev){
+    var c=ev.target.closest('[data-c]'); table.setAttribute('data-col', c?c.getAttribute('data-c'):'');
+  });
+  table.addEventListener('mouseleave',function(){table.removeAttribute('data-col');});
+
+  var list=document.getElementById('mx-list');
+  METHODS.forEach(function(m){
+    var b=el('div','ml');
+    var h='<h3>'+esc(m.name)+'</h3>'+pips(m.cells)+'<ul>';
+    m.cells.forEach(function(c,i){
+      if(!c) return;
+      c.forEach(function(e){ h+='<li><span class="dn">'+esc(DOMAINS[i].name)+'</span><span>'+esc(e[0])+'<a href="#'+e[1]+'">'+esc(LINK[e[1]])+' →</a></span></li>'; });
+    });
+    b.innerHTML=h+'</ul>'; list.appendChild(b);
+  });
+  var multi=METHODS.filter(function(m){return m.cells.filter(Boolean).length>=3;}).length;
+  document.getElementById('mx-foot').innerHTML=
+    '<span><b>'+METHODS.length+'</b> methods</span><span><b>'+DOMAINS.length+'</b> application domains</span><span><b>'+total+'</b> applied combinations</span><span><b>'+multi+'</b> methods used in three or more domains</span>';
+
+  /* ---------- videos: play only while visible ---------- */
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vids=[].slice.call(document.querySelectorAll('video.vid'));
+  if(reduce){
+    vids.forEach(function(v){v.removeAttribute('autoplay'); v.pause(); v.controls=true;});
+  } else if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        var v=en.target;
+        if(en.isIntersecting){ if(v.preload==='none') v.preload='auto'; var p=v.play(); if(p&&p.catch) p.catch(function(){v.controls=true;}); }
+        else v.pause();
+      });
+    },{threshold:0.25});
+    vids.forEach(function(v){io.observe(v);});
+  }
+
+  /* ---------- copy email ---------- */
+  var btn=document.getElementById('copy-email'), addr='zhengcheng.shen@ipp.mpg.de';
+  btn.addEventListener('click',function(){
+    function done(){btn.textContent='Copied'; setTimeout(function(){btn.textContent='Copy';},1600);}
+    function fallback(){var r=document.createRange(); r.selectNodeContents(document.getElementById('email-text')); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent='Selected';}
+    try{ navigator.clipboard.writeText(addr).then(done,fallback); }catch(e){ fallback(); }
+  });
+
+  /* ---------- active section in the nav ---------- */
+  var links=[].slice.call(document.querySelectorAll('.nav a'));
+  var map={}; links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  var secMap={approach:'work',education:'publications'};
+  if('IntersectionObserver' in window){
+    var so=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        var id=secMap[en.target.id]||en.target.id;
+        links.forEach(function(a){a.classList.toggle('on',a===map[id]);});
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    document.querySelectorAll('main section[id]').forEach(function(s){so.observe(s);});
+  }
+})();
+</script>
+</body>
+</html>
